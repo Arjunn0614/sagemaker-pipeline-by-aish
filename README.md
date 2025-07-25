@@ -1,4 +1,4 @@
-# SageMaker Error Logs Model Pipeline
+# SageMaker Error Logs Model Pipeline 
 
 This project implements an automated CI/CD pipeline that trains and deploys a machine learning model on AWS SageMaker whenever the `error_logs.csv` file is updated. The model analyzes error messages and predicts recommended actions.
 
