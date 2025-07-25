@@ -131,16 +131,25 @@ def main():
     # Fit using S3 path instead of local path
     sklearn_estimator.fit({'train': s3_train_path})
     
+    # Generate endpoint name
+    endpoint_name = f"logs-error-endpoint-{pd.Timestamp.now().strftime('%Y%m%d-%H%M%S')}"
+    
     # Deploy model with serializer configuration
     predictor = sklearn_estimator.deploy(
         initial_instance_count=1,
         instance_type="ml.m5.large",
-        endpoint_name=f"logs-error-endpoint-{pd.Timestamp.now().strftime('%Y%m%d-%H%M%S')}",
+        endpoint_name=endpoint_name,
         serializer=sagemaker.serializers.JSONSerializer(),
         deserializer=sagemaker.deserializers.JSONDeserializer()
     )
     
-    print("Model deployed successfully. Testing endpoint...")
+    print(f"Model deployed successfully to endpoint: {endpoint_name}")
+    
+    # Write endpoint name to file for GitHub Actions
+    with open("endpoint_name.txt", "w") as f:
+        f.write(endpoint_name)
+    
+    print("Testing endpoint...")
     
     # Test the endpoint with a single prediction
     test_error = ["Error 500: Internal Server Error"]
@@ -154,7 +163,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
-    # Write endpoint name for GitHub Actions
-    if os.environ.get('GITHUB_ACTIONS'):
-        # The endpoint name is already printed to stdout
