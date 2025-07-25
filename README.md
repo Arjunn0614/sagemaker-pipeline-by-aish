@@ -1,4 +1,4 @@
-# SageMaker Error Logs Model Pipeline 
+# SageMaker Error Logs Model Pipeline
 
 This project implements an automated CI/CD pipeline that trains and deploys a machine learning model on AWS SageMaker whenever the `error_logs.csv` file is updated. The model analyzes error messages and predicts recommended actions.
 
@@ -61,7 +61,8 @@ Add the following secrets to your GitHub repository (Settings → Secrets and va
 .
 ├── .github/
 │   └── workflows/
-│       └── sagemaker-deploy.yml    # GitHub Actions workflow
+│       ├── sagemaker-deploy.yml    # Deployment workflow
+│       └── sagemaker-destroy.yml   # Cleanup workflow
 ├── terraform/
 │   ├── backend.tf                  # Terraform backend configuration
 │   ├── main.tf                     # AWS infrastructure definition
@@ -147,6 +148,21 @@ To retrain and redeploy the model:
 - S3 buckets have public access blocked
 - IAM roles follow least privilege principle
 - VPC and security groups restrict network access
+
+## 🧪 Testing and Cleanup
+
+To clean up resources after testing:
+
+1. Go to GitHub Actions → "Destroy SageMaker Infrastructure"
+2. Click "Run workflow"
+3. Type "destroy" in the confirmation field
+4. Check "Also destroy SageMaker endpoints" (recommended)
+5. Click "Run workflow"
+
+This will:
+- Delete all SageMaker endpoints containing "logs-error-endpoint"
+- Destroy all Terraform-managed infrastructure (VPC, S3, IAM roles, etc.)
+- Provide a summary when complete
 
 ## 💰 Cost Optimization
 
